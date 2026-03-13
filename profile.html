@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - EquiTrack</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo-container">
+                <span class="logo-icon"><i class="fas fa-user-circle"></i></span>
+                <h1>Profil Pengguna</h1>
+            </div>
+            <p>Detail akun dan riwayat transaksi</p>
+            <a href="index.html"><i class="fas fa-arrow-left"></i> Kembali</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="modern-section">
+            <h2>Informasi Akun</h2>
+            <div id="user-info" class="dashboard-content"></div>
+        </div>
+
+        <div class="modern-section">
+            <h2>Riwayat Transaksi</h2>
+            <div class="data-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID Order</th>
+                            <th>Tanggal</th>
+                            <th>Total</th>
+                            <th>Item</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

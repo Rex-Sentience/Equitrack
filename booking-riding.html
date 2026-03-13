@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riding Class Booking - EquiTrack</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo-container">
+                <span class="logo-icon"><i class="fas fa-horse-head"></i></span> 
+                <h1>Riding Class Booking</h1>
+            </div>
+            <p>Pendaftaran Sesi Berkuda</p>
+            <a href="index.html"><i class="fas fa-arrow-left"></i> Kembali ke Menu Utama</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard-content modern-section">
+            <h2>Pendaftaran Sesi Baru</h2>
+            
+            <form action="#" method="post">
+                <div class="menu-grid" style="grid-template-columns: 1fr 1fr;">
+                    
+                    <div class="form-group">
+                        <label for="nama">Nama Peserta</label>
+                        <input type="text" id="nama" name="nama" required placeholder="Masukkan nama lengkap peserta">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="whatsapp">No. WhatsApp :</label>
+                        <input type="number" id="whatsapp" name="whatsapp" required placeholder="Isi Angka,Contoh: 081234567890">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="waktu">Waktu Sesi</label>
+                        <select id="waktu" name="waktu" required>
+                            <option value="">-- Pilih Waktu Sesi --</option>
+                            <option value="08:00-09:00">08:00 - 09:00</option>
+                            <option value="09:00-10:00">09:00 - 10:00</option>
+                            <option value="10:00-11:00">10:00 - 11:00</option>
+                            <option value="14:00-15:00">14:00 - 15:00</option>
+                            <option value="15:00-16:00">15:00 - 16:00</option>
+                            <option value="16:00-17:00">16:00 - 17:00</option>
+                            <option value="17:00-18:00">17:00 - 18:00</option>
+                            <option value="19:10-20:10">19:10 - 20:10 (Night Session)</option>
+                            <option value="20:10-21:10">20:10 - 21:10 (Night Session)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paket">Pilih Paket Kelas</label>
+                        <select id="paket" name="paket" required>
+                            <option value="">-- Pilih Paket Riding Class --</option>
+                            <option value="trial">Trial Rp.125.000/pax (20 Menit)</option>
+                            <option value="visit">Visit Rp.250.000/pax (45 Menit)</option>
+                            <option value="gold">Gold Package Rp.850.000/pax (4x Pertemuan)</option>
+                            <option value="platinum">Platinum Package Rp.1.600.000/pax (8x Pertemuan)</option>
+                            <option value="exclusive">Exclusive Package Rp.2.400.000/pax (12x Pertemuan)</option>
+                            <option value="family">Family Package Rp.350.000/pax (60 Menit, Maks 4 Orang)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal Sesi</label>
+                        <input type="date" id="tanggal" name="tanggal" required>
+                    </div>
+
+                    <div class="form-group" id="night-charge-field">
+                        <label> 
+                            <input type="checkbox" id="night-charge" name="night_charge" value="1">
+                            Night Session Charge (Sesi di atas jam 18:00)
+                        </label>
+                    </div>
+
+                </div>
+                
+                <div class="form-group">
+                    <label for="catatan">Catatan Tambahan (Opsional)</label>
+                    <textarea id="catatan" name="catatan" rows="3" placeholder="Contoh: Permintaan kalo bisa kuda nya Diego."></textarea>
+                </div>
+
+                <div class="form-group" style="text-align: center; margin-top: 30px;">
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-calendar-plus"></i> Konfirmasi Booking
+                    </button>
+                </div>
+            </form>
+            
+        </div>
+    </div>
+
+    <script>
+        // Logika Night Charge: Mengatur checkbox berdasarkan pilihan waktu sesi
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const waktuSelect = document.getElementById('waktu');
+            const nightChargeCheckbox = document.getElementById('night-charge');
+
+            waktuSelect.addEventListener('change', function() {
+                const selectedTime = this.value;
+                // Cek apakah waktu yang dipilih termasuk 'Night Session'
+                const isNightRiding = selectedTime.includes('19:10') || selectedTime.includes('20:10');
+
+                if (isNightRiding) {
+                    nightChargeCheckbox.checked = true; // Otomatis tercentang
+                    nightChargeCheckbox.disabled = true; // Tidak bisa diubah
+                } else if (selectedTime !== "") {
+                    // Jika memilih sesi siang, matikan centang
+                    nightChargeCheckbox.checked = false; 
+                    nightChargeCheckbox.disabled = true; 
+                } else {
+                    // Jika waktu belum dipilih, kembalikan ke state awal (tidak tercentang, bisa diubah)
+                    nightChargeCheckbox.checked = false;
+                    nightChargeCheckbox.disabled = false;
+                }
+            });
+        });
+    </script>
+<script src="script.js"></script>
+</body>
+</html>

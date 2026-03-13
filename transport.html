@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horse Transportation Order - EquiTrack</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo-container">
+                <span class="logo-icon"><i class="fas fa-truck-moving"></i></span> 
+                <h1>Horse Transportation Order</h1>
+            </div>
+            <p>Formulir Pemesanan Layanan Pengangkutan Kuda</p>
+            <a href="index.html"><i class="fas fa-arrow-left"></i> Kembali ke Menu Utama</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard-content modern-section">
+            <h2>Detail Pengiriman Kuda</h2>
+            
+            <form action="#" method="post">
+                <div class="menu-grid" style="grid-template-columns: 1fr 1fr;">
+                    
+                    <div class="form-group">
+                        <label for="nama_pemesan">Nama Pemesan/Penanggung Jawab</label>
+                        <input type="text" id="nama" name="nama_pemesan" required placeholder="Masukkan nama lengkap Anda">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="whatsapp">No. WhatsApp :</label>
+                        <input type="number" id="whatsapp" name="whatsapp" required placeholder="Contoh: 081234567890">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nama_kuda">Nama Kuda yang Dikirim</label>
+                        <input type="text" id="nama_kuda" name="nama_kuda" required placeholder="Contoh: Diego, Prince, atau 2 ekor kuda">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tanggal_kirim">Tanggal Pengiriman</label>
+                        <input type="date" id="tanggal_kirim" name="tanggal_kirim" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alamat_asal">Alamat Asal/Penjemputan</label>
+                        <textarea id="alamat_asal" name="alamat_asal" rows="3" required placeholder="Alamat lengkap penjemputan kuda"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alamat_tujuan">Alamat Tujuan</label>
+                        <textarea id="alamat_tujuan" name="alamat_tujuan" rows="3" required placeholder="Alamat lengkap pengantaran kuda"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="jenis_layanan">Jenis Layanan Transportasi</label>
+                        <select id="jenis_layanan" name="jenis_layanan" required>
+                            <option value="">-- Pilih Jenis Layanan --</option>
+                            <option value="lokal">Lokal (Dalam Kota/Radius 50km)</option>
+                            <option value="regional">Regional (Antar Kota/Jawa Barat)</option>
+                            <option value="inter_prov">Inter-Provinsi (Luar Jawa Barat)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="catatan_kesehatan">Catatan Kesehatan/Perlakuan Khusus</label>
+                        <input type="text" id="catatan_kesehatan" name="catatan_kesehatan" placeholder="Contoh: Kuda perlu diberi makan jam 10 pagi, atau sedikit rewel">
+                    </div>
+
+                </div>
+                
+                <div class="form-group" style="text-align: center; margin-top: 30px;">
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-shipping-fast"></i> Pesan Transportasi Sekarang
+                    </button>
+                </div>
+            </form>
+            
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

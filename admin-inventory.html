@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventaris - Admin EquiTrack</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css"> 
+    <style>
+        .data-table-container { overflow-x: auto; }
+        .data-table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .data-table th { background-color: #388E3C; color: white; font-weight: 600; }
+        .data-table tr:hover { background-color: #f5f5f5; }
+        .status-ready { color: #28a745; font-weight: 700; }
+        .status-maintenance { color: #ffc107; font-weight: 700; }
+    </style>
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo-container">
+                <span class="logo-icon"><i class="fas fa-clipboard-list"></i></span> 
+                <h1>Inventaris Kuda & Peralatan</h1>
+            </div>
+            <p>Manajemen data ketersediaan kuda, pelana, dan perlengkapan lainnya.</p>
+            <a href="dashboard.html"><i class="fas fa-arrow-left"></i> Kembali ke Dashboard Admin</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard-content modern-section">
+            <h2>Ketersediaan Inventaris</h2>
+            <button id="add-inventory" class="btn-submit"><i class="fas fa-plus-circle"></i> Tambah Item</button>
+            
+            <div class="data-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 15%;">ID Barang</th>
+                            <th style="width: 25%;">Nama Item</th>
+                            <th style="width: 15%;">Jenis</th>
+                            <th style="width: 15%;">Status</th>
+                            <th style="width: 15%;">Lokasi</th>
+                            <th style="width: 15%;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>H001</td>
+                            <td>Diego</td>
+                            <td>Kuda</td>
+                            <td><span class="status-ready">Siap Digunakan</span></td>
+                            <td>Kandang A</td>
+                            <td>
+                                <button class="btn-submit" style="background-color:#007bff" data-action="edit">Edit</button>
+                                <button class="btn-submit" style="background-color:#dc3545" data-action="delete">Hapus</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>H002</td>
+                            <td>Kinara</td>
+                            <td>Kuda</td>
+                            <td><span class="status-maintenance">Perawatan</span></td>
+                            <td>Klinik</td>
+                            <td>
+                                <button class="btn-submit" style="background-color:#007bff" data-action="edit">Edit</button>
+                                <button class="btn-submit" style="background-color:#dc3545" data-action="delete">Hapus</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>EQP05</td>
+                            <td>Pelana Tipe A</td>
+                            <td>Peralatan</td>
+                            <td><span class="status-ready">Siap Digunakan</span></td>
+                            <td>Gudang Utama</td>
+                            <td>
+                                <button class="btn-submit" style="background-color:#007bff" data-action="edit">Edit</button>
+                                <button class="btn-submit" style="background-color:#dc3545" data-action="delete">Hapus</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

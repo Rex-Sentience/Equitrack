@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Jadwal Sesi - Admin EquiTrack</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css"> 
+    <style>
+        /* Gaya tabel admin */
+        .data-table-container {
+            overflow-x: auto; 
+        }
+        .data-table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.9em;
+            table-layout: fixed; 
+        }
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            word-wrap: break-word; 
+        }
+        .data-table th {
+            background-color: #388E3C; /* Hijau */
+            color: white;
+            font-weight: 600;
+        }
+        .data-table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        /* Definisi Status Badge */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.85em;
+            text-transform: uppercase;
+        }
+        .status-upcoming { background-color: #ffc107; color: #333; } /* Kuning/Akan datang */
+        .status-completed { background-color: #388E3C; color: white; } /* Hijau/Selesai */
+        .status-booked { background-color: #007bff; color: white; } /* Biru/Terjadwal */
+    </style>
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo-container">
+                <span class="logo-icon"><i class="fas fa-calendar-alt"></i></span> 
+                <h1>Manajemen Jadwal Sesi</h1>
+            </div>
+            <p>Daftar semua sesi booking yang akan datang (Riding, Archery, HBA).</p>
+            <a href="dashboard.html"><i class="fas fa-arrow-left"></i> Kembali ke Dashboard Admin</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard-content modern-section">
+            <h2>Jadwal Sesi Mendatang</h2>
+            <button id="add-schedule" class="btn-submit"><i class="fas fa-plus-circle"></i> Tambah Jadwal</button>
+            
+            <div class="data-table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 10%;">ID Sesi</th>
+                            <th style="width: 15%;">Tanggal</th>
+                            <th style="width: 10%;">Waktu</th>
+                            <th style="width: 15%;">Layanan</th>
+                            <th style="width: 25%;">Peserta/Keterangan</th>
+                            <th style="width: 15%;">Status</th>
+                            <th style="width: 10%;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>SES001</td>
+                            <td>22/11/2025</td>
+                            <td>09:00 - 10:00</td>
+                            <td>Riding Class</td>
+                            <td>Budi Santoso (Kuda: Diego)</td>
+                            <td><span class="status-badge status-upcoming">Akan Datang</span></td>
+                            <td>
+                                <button class="btn-submit" style="background-color:#007bff" data-action="edit">Edit</button>
+                                <button class="btn-submit" style="background-color:#dc3545" data-action="delete">Hapus</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>SES002</td>
+                            <td>20/11/2025</td> 
+                            <td>14:00 - 15:30</td>
+                            <td>Archery Practice</td>
+                            <td>Rina Amalia (3 Orang)</td>
+                            <td><span class="status-badge status-completed">Selesai</span></td>
+                            <td>
+                                <button class="btn-submit" style="background-color:#007bff" data-action="edit">Edit</button>
+                                <button class="btn-submit" style="background-color:#dc3545" data-action="delete">Hapus</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>SES003</td>
+                            <td>23/11/2025</td>
+                            <td>08:00 - 09:00</td>
+                            <td>HBA (Mahir)</td>
+                            <td>Dani Setiawan (Kuda: Kairo)</td>
+                            <td><span class="status-badge status-booked">Terjadwal</span></td>
+                            <td>
+                                <button class="btn-submit" style="background-color:#007bff" data-action="edit">Edit</button>
+                                <button class="btn-submit" style="background-color:#dc3545" data-action="delete">Hapus</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

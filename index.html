@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EquiTrack - Integrated Stable Management Platform</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo-container">
+                <span class="logo-icon"><i class="fas fa-horse-head"></i></span> 
+                <h1>EquiTrack</h1>
+            </div>
+            <p>Integrated Stable Management Platform</p>
+            <a href="dashboard.html">Admin Dashboard <i class="fas fa-chevron-right"></i></a>
+        </div>
+    </header>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>Launch EquiTrack Application</h1>
+            <p>The centralized solution for managing riding, archery, and horseback archery bookings and schedules.</p>
+            <a href="#menu-start" class="btn-main">Start Transaction</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="menu-start" class="modern-section">
+            <h2>EquiTrack ~ Integrated Stable Management Platform</h2>
+            <p class="section-description">Select the class to register a new session.</p>
+
+            <div class="menu-grid">
+                
+                <a href="booking-riding.html" class="card">
+                    <div class="card-icon"><i class="fas fa-horse-head"></i></div>
+                    <h2>Riding Booking</h2>
+                    <p>Register riding classes and advanced scheduling.</p>
+                </a>
+                
+                <a href="booking-archery.html" class="card">
+                    <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+                    <h2>Archery Booking</h2>
+                    <p>Register archery classes for slot availability.</p>
+                </a>
+                
+                <a href="booking-hba.html" class="card">
+                    <div class="card-icon"><i class="fas fa-crosshairs"></i></div>
+                    <h2>Horseback Archery</h2>
+                    <p>Register horseback archery classes and advanced scheduling.</p>
+                </a>
+
+                <a href="stable-location.html" class="card">
+                    <div class="card-icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <h2>Stable Location Info</h2>
+                    <p>View stable location and contact details.</p>
+                </a>
+
+                <a href="feed-donation.html" class="card">
+                    <div class="card-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h2>Carrots Charity</h2>
+                    <p>Give carrots for our beloved horses.</p>
+                </a>
+
+                <a href="transport.html" class="card">
+                    <div class="card-icon"><i class="fas fa-truck-moving"></i></div>
+                    <h2>Transport Kuda</h2>
+                    <p>Horse transportation order.</p>
+                </a>
+
+                <a href="shop.html" class="card">
+                    <div class="card-icon"><i class="fas fa-store"></i></div>
+                    <h2>Shop</h2>
+                    <p>Katalog produk, pencarian, keranjang & checkout.</p>
+                </a>
+
+                <a href="profile.html" class="card">
+                    <div class="card-icon"><i class="fas fa-user-circle"></i></div>
+                    <h2>Profil Pengguna</h2>
+                    <p>Lihat data akun dan riwayat transaksi.</p>
+                </a>
+
+                <a href="dashboard.html" class="card admin-card" style="grid-column: span 2; max-width: 50%; margin: 20px auto 0;">
+                    <div class="card-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <h2>Admin Dashboard</h2>
+                    <p>Access the Admin Panel for master data management.</p>
+                </a>
+            </div>
+            
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; margin-bottom: 40px;">
+            <h3>Butuh Bantuan atau Informasi Lebih Lanjut?</h3>
+            <a 
+                href="https://wa.me/6285881579317?text=Halo,%20saya%20ingin%20bertanya%20tentang%20layanan%20Saiga%20Stable." 
+                target="_blank" 
+                class="btn-wa"
+                style="
+                    display: inline-block;
+                    background-color: #25D366; /* Warna Hijau WA */
+                    color: white;
+                    padding: 12px 25px;
+                    text-decoration: none;
+                    border-radius: 50px; /* Bentuk Pill */
+                    font-weight: 700;
+                    font-size: 1.1em;
+                    margin-top: 10px;
+                    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                    transition: background-color 0.3s ease;
+                "
+                onmouseover="this.style.backgroundColor='#128C7E'" 
+                onmouseout="this.style.backgroundColor='#25D366'"
+            >
+                <i class="fab fa-whatsapp"></i> Hubungi Kami (WhatsApp)
+            </a>
+            <p style="margin-top: 15px; font-size: 0.9em; color: #777;">Admin siap membantu Anda selama jam operasional.</p>
+        </div>
+        </div>
+        <script src="script.js"></script>
+</body>
+</html>

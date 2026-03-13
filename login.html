@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - EquiTrack</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo-container">
+                <span class="logo-icon"><i class="fas fa-lock"></i></span>
+                <h1>Masuk EquiTrack</h1>
+            </div>
+            <p>Autentikasi aman untuk akses Admin dan Customer</p>
+            <a href="index.html"><i class="fas fa-arrow-left"></i> Kembali</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="modern-section">
+            <h2>Silakan Masuk</h2>
+            <p class="section-description">Gunakan akun demo untuk mencoba sistem RBAC: admin / Admin@123 atau user / User@123</p>
+
+            <form id="login-form" class="dashboard-content" autocomplete="on">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required placeholder="admin atau user">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Password">
+                </div>
+                <div class="form-group">
+                    <label for="role">Peran</label>
+                    <select id="role" name="role" required>
+                        <option value="customer">Customer</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-group" style="text-align:center">
+                    <button type="submit" class="btn-submit"><i class="fas fa-sign-in-alt"></i> Masuk</button>
+                </div>
+                <p style="text-align:center;color:#666;font-size:0.9em">Sesi login disimpan aman di sessionStorage dengan enkripsi WebCrypto dan token CSRF.</p>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EquiTrack</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css"> 
+    <style>
+        /* Gaya spesifik admin card, kita pindahkan ke sini untuk kemudahan */
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .admin-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            color: #333;
+            border-bottom: 4px solid #388E3C; /* Garis aksen cokelat */
+        }
+        .admin-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .admin-card .icon {
+            font-size: 3em;
+            color: #388E3C; 
+            margin-bottom: 15px;
+        }
+        .admin-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 5px;
+            color: #388E3C;
+        }
+        .admin-card p {
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo-container">
+                <span class="logo-icon"><i class="fas fa-user-shield"></i></span> 
+                <h1>EquiTrack Admin Console</h1>
+            </div>
+            <p>Selamat datang, Administrator. Kelola data transaksi, sesi, dan inventaris.</p>
+            <a href="index.html"><i class="fas fa-arrow-left"></i> Kembali ke Menu Utama</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard-content modern-section">
+            <h2>Pusat Data & Administrasi</h2>
+            
+            <div class="admin-grid">
+                
+                <a href="admin-data.html" class="admin-card">
+                    <div class="icon"><i class="fas fa-list-alt"></i></div>
+                    <h3>Data Transaksi & Konfirmasi</h3>
+                    <p>Cek semua data booking dan donasi yang sudah dikonfirmasi pelanggan.</p>
+                </a>
+                
+                <a href="admin-schedule.html" class="admin-card">
+                    <div class="icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>Manajemen Jadwal</h3>
+                    <p>Daftar lengkap Jadwal.</p>
+                </a>
+                
+                <a href="admin-inventory.html" class="admin-card">
+                    <div class="icon"><i class="fas fa-clipboard-list"></i></div>
+                    <h3>Inventaris Kuda & Alat</h3>
+                    <p>Kelola ketersediaan kuda dan stok peralatan.</p>
+                </a>
+
+                <a href="admin-reports.html" class="admin-card">
+                    <div class="icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Laporan keuangan</h3>
+                    <p>Data keuangan stable.</p>
+                </a>
+
+            </div>
+            
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

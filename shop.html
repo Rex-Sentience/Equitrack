@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko - EquiTrack</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo-container">
+                <span class="logo-icon"><i class="fas fa-store"></i></span>
+                <h1>EquiTrack Shop</h1>
+            </div>
+            <p>Katalog produk dengan pencarian, keranjang, checkout, rating & ulasan</p>
+            <a href="index.html"><i class="fas fa-arrow-left"></i> Kembali</a>
+        </div>
+    </header>
+
+    <div id="app-shop" class="container">
+        <div class="modern-section">
+            <h2>Katalog Produk</h2>
+            <div class="form-group">
+                <label for="search">Cari produk</label>
+                <input type="text" id="search" v-model="search" placeholder="Cari pelana, helm, perawatan, dll..." />
+            </div>
+            <div class="menu-grid">
+                <a href="#" class="card" v-for="p in filteredProducts" :key="p.id" @click.prevent>
+                    <div class="card-icon"><i class="fas fa-box"></i></div>
+                    <h2>{{ p.name }}</h2>
+                    <p>Rp {{ format(p.price) }} • {{ p.category }}</p>
+                    <div style="text-align:center;margin-top:10px">
+                        <button class="btn-submit" @click.prevent="add(p.id)"><i class="fas fa-cart-plus"></i> Tambah</button>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="dashboard-content modern-section">
+            <h2>Keranjang</h2>
+            <div v-if="cart.length===0">Keranjang kosong.</div>
+            <div v-else>
+                <div v-for="item in cart" :key="item.id" style="display:flex;justify-content:space-between;margin:8px 0">
+                    <span>{{ productName(item.id) }} x {{ item.qty }}</span>
+                    <strong>Rp {{ format(productPrice(item.id)*item.qty) }}</strong>
+                    <button class="btn-submit" style="background-color:#dc3545" @click="remove(item.id)">Hapus</button>
+                </div>
+                <p style="text-align:right"><strong>Total: Rp {{ format(total) }}</strong></p>
+            </div>
+            <div class="form-group" style="text-align:center;margin-top:20px">
+                <button class="btn-submit" @click="checkout"><i class="fas fa-credit-card"></i> Checkout</button>
+            </div>
+        </div>
+
+        <div class="modern-section">
+            <h2>Rating & Ulasan</h2>
+            <div class="form-group">
+                <label for="review-product">Produk</label>
+                <select id="review-product" v-model="reviewProduct">
+                    <option v-for="p in products" :value="p.id">{{ p.name }}</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Rating</label>
+                <div>
+                    <button v-for="i in 5" :key="i" class="btn-submit" :style="starStyle(i)" @click="currentRating=i">★</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="review-text">Ulasan</label>
+                <input type="text" id="review-text" v-model="reviewText" placeholder="Tulis ulasan singkat" />
+            </div>
+            <div class="form-group" style="text-align:center">
+                <button class="btn-submit" @click="submitReview"><i class="fas fa-paper-plane"></i> Kirim Ulasan</button>
+            </div>
+            <div style="margin-top:20px">
+                <div v-if="allReviews.length===0">Belum ada ulasan.</div>
+                <div v-else>
+                    <div v-for="r in allReviews" :key="r.id" style="margin:8px 0">
+                        <strong>{{ r.productName }}</strong> • Rating {{ r.rating }}/5 • {{ r.user }}<br>{{ r.text }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script>
+    const { createApp } = Vue;
+    createApp({
+        data() {
+            return {
+                products: [
+                    { id: 'P001', name: 'Pelana Tipe A', price: 850000, category: 'Peralatan' },
+                    { id: 'P002', name: 'Helm Riding', price: 450000, category: 'Peralatan' },
+                    { id: 'P003', name: 'Sarung Tangan', price: 120000, category: 'Peralatan' },
+                    { id: 'P004', name: 'Perawatan Kuda Premium', price: 250000, category: 'Perawatan' },
+                    { id: 'P005', name: 'Busur Latihan', price: 600000, category: 'Archery' }
+                ],
+                search: '',
+                cart: [],
+                reviews: {},
+                reviewProduct: 'P001',
+                currentRating: 0,
+                reviewText: '',
+                session: null
+            };
+        },
+        computed: {
+            filteredProducts() {
+                const q = this.search.toLowerCase();
+                return this.products.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+            },
+            total() {
+                return this.cart.reduce((sum, c) => sum + this.productPrice(c.id) * c.qty, 0);
+            },
+            allReviews() {
+                const out = [];
+                Object.entries(this.reviews).forEach(([pid, arr]) => {
+                    arr.forEach(r => out.push({ productName: this.productName(pid), rating: r.rating, text: r.text, user: r.user }));
+                });
+                return out;
+            }
+        },
+        methods: {
+            format(v) { return new Intl.NumberFormat('id-ID').format(v); },
+            productName(id) { const p = this.products.find(x => x.id === id); return p ? p.name : id; },
+            productPrice(id) { const p = this.products.find(x => x.id === id); return p ? p.price : 0; },
+            cartKey() { return `equitrack_cart_${this.session ? this.session.username : 'guest'}`; },
+            loadCart() { try { this.cart = JSON.parse(localStorage.getItem(this.cartKey())) || []; } catch { this.cart = []; } },
+            saveCart() { localStorage.setItem(this.cartKey(), JSON.stringify(this.cart)); },
+            loadReviews() { try { this.reviews = JSON.parse(localStorage.getItem('equitrack_reviews')) || {}; } catch { this.reviews = {}; } },
+            saveReviews() { localStorage.setItem('equitrack_reviews', JSON.stringify(this.reviews)); },
+            loadSession() { try { const raw = sessionStorage.getItem('equitrack_session'); this.session = raw ? JSON.parse(raw) : null; } catch { this.session = null; } },
+            add(id) { const i = this.cart.findIndex(x => x.id === id); if (i>=0) this.cart[i].qty+=1; else this.cart.push({ id, qty:1 }); this.saveCart(); },
+            remove(id) { this.cart = this.cart.filter(x => x.id !== id); this.saveCart(); },
+            checkout() {
+                if (this.cart.length===0) { alert('Keranjang kosong'); return; }
+                const id = `ORD${Date.now()}`;
+                const items = this.cart.map(c => ({ id: c.id, qty: c.qty }));
+                const orders = (() => { try { return JSON.parse(localStorage.getItem('equitrack_orders')) || []; } catch { return []; } })();
+                orders.push({ id, date: new Date().toLocaleDateString('id-ID'), total: this.total, items, user: this.session ? this.session.username : 'guest' });
+                localStorage.setItem('equitrack_orders', JSON.stringify(orders));
+                this.cart = []; this.saveCart();
+                alert('Checkout berhasil!');
+                window.location.href = 'profile.html';
+            },
+            starStyle(i) { return { backgroundColor: i<=this.currentRating ? '#f7a800' : '#EBF5EB', color: i<=this.currentRating ? '#333' : '#1D4A25', marginRight: '6px' }; },
+            submitReview() {
+                if (!this.reviewProduct) return;
+                if (this.currentRating===0) { alert('Pilih rating'); return; }
+                const t = this.reviewText.trim(); if (!t) { alert('Tulis ulasan'); return; }
+                this.reviews[this.reviewProduct] = this.reviews[this.reviewProduct] || [];
+                this.reviews[this.reviewProduct].push({ rating: this.currentRating, text: t, user: this.session ? this.session.username : 'guest' });
+                this.saveReviews(); this.reviewText=''; this.currentRating=0;
+            }
+        },
+        mounted() { this.loadSession(); this.loadCart(); this.loadReviews(); }
+    }).mount('#app-shop');
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

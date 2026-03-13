@@ -1,0 +1,527 @@
+/* ================================================= */
+/* Global Styling (styles.css)           */
+/* Warna Utama: #1D4A25 (Hijau Sangat Tua)           */
+/* Warna Aksen: #EBF5EB (Hijau Pucat Body/Hero/Header Tabel)           */
+/* Konten Box: #F7FCF7 (Hijau Pucat Isi)             */
+/* ================================================= */
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: #EBF5EB; /* HIJAU PALE/PUCAT untuk background body */
+    color: #333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* ================================================= */
+/* Header Styling (Final)                            */
+/* ================================================= */
+
+/* Style untuk semua header di semua halaman */
+header {
+    background-color: #1D4A25; /* HIJAU SANGAT TUA */
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.main-header {
+    position: relative;
+}
+
+.main-header a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9em;
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.2em;
+}
+
+header p {
+    margin: 5px 0 0;
+    font-size: 1em;
+    opacity: 0.9;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-icon {
+    font-size: 1.8em;
+    margin: 0 10px;
+}
+
+/* ================================================= */
+/* Hero Section Styling (Diubah menjadi Hijau Pucat) */
+/* ================================================= */
+
+.hero-section {
+    /* Hapus background image, ganti dengan warna Hijau Pucat */
+    background-color: #EBF5EB; /* HIJAU PALE/PUCAT (Sama dengan body) */
+    background-image: none; /* Hilangkan gambar latar */
+    height: 350px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333; /* Warna teks diubah menjadi gelap agar terbaca */
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); /* Tambah shadow agar ada pemisah visual */
+}
+
+/* Hapus overlay abu-abu/hitam */
+.hero-section::before {
+    content: "";
+    display: none; 
+}
+
+.hero-content {
+    position: relative; 
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+    padding-top: 0; 
+}
+
+.hero-content h1 {
+    font-family: 'Montserrat', sans-serif; 
+    font-size: 3em; 
+    margin-bottom: 10px;
+    color: #1D4A25; /* Judul Hero diubah menjadi Hijau Sangat Tua */
+    text-shadow: none;
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    margin-bottom: 25px;
+    line-height: 1.5;
+    color: #555; /* Deskripsi Hero diubah menjadi abu-abu gelap */
+    text-shadow: none;
+}
+
+.btn-main {
+    /* Dipertahankan Hijau Pucat dengan Border Hijau Tua */
+    background-color: #EBF5EB; 
+    color: #1D4A25; 
+    border: 2px solid #1D4A25; 
+    
+    padding: 15px 30px;
+    border-radius: 50px; 
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    display: inline-block;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-main:hover {
+    /* Saat hover, tombol menjadi Hijau Sangat Tua */
+    background-color: #1D4A25;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ================================================= */
+/* General Section Styling (Final)                   */
+/* ================================================= */
+
+.dashboard-content {
+    background-color: #F7FCF7; /* HIJAU SANGAT-SANGAT PUCAT */
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.modern-section {
+    background-color: #F7FCF7; /* HIJAU SANGAT-SANGAT PUCAT */
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    margin-top: -50px; 
+    position: relative;
+    z-index: 3;
+}
+
+h2 {
+    font-family: 'Montserrat', sans-serif; 
+    color: #1D4A25; 
+    border-bottom: 2px solid #eee;
+    padding-bottom: 15px;
+    margin-top: 0;
+    font-size: 2.2em;
+    text-align: center;
+}
+
+.section-description {
+    text-align: center;
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px; 
+    margin-top: 30px;
+}
+
+.card {
+    background-color: #EBF5EB; /* Latar Belakang Kartu Hijau Pucat (agar berbeda dari konten box) */
+    padding: 25px;
+    border-radius: 12px; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); 
+    text-decoration: none;
+    color: #333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: none; 
+    position: relative;
+    overflow: hidden; 
+}
+
+.card::before { 
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background-color: #1D4A25; 
+    transform: scaleX(0); 
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-out;
+}
+
+.card:hover::before {
+    transform: scaleX(1); 
+    transform-origin: bottom left;
+}
+
+
+.card:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+    font-size: 3em; 
+    color: #f7a800; 
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.card h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: #1D4A25; 
+    margin-top: 0;
+    border-bottom: none;
+    font-size: 1.6em;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.95em;
+    color: #555;
+    text-align: center;
+}
+
+.admin-card .card-icon {
+    color: #007bff; 
+}
+
+/* ================================================= */
+/* Form & Table Styling (Final)                      */
+/* ================================================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600; 
+    margin-bottom: 8px;
+    color: #333;
+    font-family: 'Montserrat', sans-serif;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="email"],
+select {
+    width: 100%;
+    padding: 12px 15px; 
+    border: 1px solid #ddd;
+    border-radius: 8px; 
+    box-sizing: border-box;
+    font-size: 1em;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="time"]:focus,
+input[type="email"]:focus,
+select:focus {
+    border-color: #f7a800; 
+    box-shadow: 0 0 0 3px rgba(247, 168, 0, 0.2); 
+    outline: none;
+}
+
+
+.btn-submit {
+    background-color: #1D4A25; 
+    color: white;
+    padding: 14px 25px; 
+    border: none;
+    border-radius: 8px; 
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.btn-submit:hover {
+    background-color: #103217; 
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* Warna tombol aksi di tabel */
+.btn-submit[style*="background-color: #f0ad4e"] { 
+    background-color: #f7a800 !important; 
+}
+.btn-submit[style*="background-color: #f0ad4e"]:hover {
+    background-color: #e09900 !important;
+}
+
+.btn-submit[style*="background-color: #d9534f"] { 
+    background-color: #dc3545 !important; 
+}
+.btn-submit[style*="background-color: #d9534f"]:hover {
+    background-color: #c82333 !important;
+}
+
+.btn-submit[style*="background-color: #0275d8"] { 
+    background-color: #007bff !important; 
+}
+.btn-submit[style*="background-color: #0275d8"]:hover {
+    background-color: #0056b3 !important;
+}
+
+.btn-submit[style*="background-color: #5cb85c"] { 
+    background-color: #28a745 !important; 
+}
+.btn-submit[style*="background-color: #5cb85c"]:hover {
+    background-color: #218838 !important;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate; 
+    border-spacing: 0;
+    margin-top: 30px;
+    border-radius: 8px; 
+    overflow: hidden; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+table th, table td {
+    border: 1px solid #c8d9c8; 
+    padding: 15px; 
+    text-align: left;
+}
+
+table th {
+    background-color: #EBF5EB; /* HIJAU PALE/PUCAT untuk header tabel */
+    color: #333;
+    font-weight: 700; 
+    font-family: 'Montserrat', sans-serif;
+    position: sticky; 
+    top: 0;
+    z-index: 1;
+}
+
+/* Radius pada sudut tabel */
+table thead tr:first-child th:first-child {
+    border-top-left-radius: 8px;
+}
+table thead tr:first-child th:last-child {
+    border-top-right-radius: 8px;
+}
+table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 8px;
+}
+table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 8px;
+}
+
+
+/* ================================================= */
+/* Styling Khusus Night Riding Charge (Final)        */
+/* ================================================= */
+
+#night-charge-field {
+    padding: 15px; 
+    border: 1px dashed #ffc107; 
+    border-radius: 8px; 
+    transition: background-color 0.3s ease;
+    margin-top: 20px;
+}
+
+#night-charge-field label {
+    font-weight: normal; 
+    display: flex;
+    align-items: center;
+}
+
+#night-charge-field input[type="checkbox"] {
+    transform: scale(1.2);
+    margin-right: 10px;
+}
+
+/* ================================================= */
+/* Responsif (Final & Diperbaiki)                    */
+/* ================================================= */
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5em;
+    }
+    .hero-content p {
+        font-size: 1em;
+    }
+    .btn-main {
+        padding: 12px 25px;
+        font-size: 1em;
+    }
+    h2 {
+        font-size: 1.8em;
+    }
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Perbaikan Tabel Responsif */
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+    table thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+    table tr {
+        border: 1px solid #ddd;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    table td {
+        border: none;
+        border-bottom: 1px solid #eee;
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+    }
+    table td:before {
+        position: absolute;
+        top: 0;
+        left: 6px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: bold;
+    }
+    table td:nth-of-type(1):before { content: "Waktu Sesi"; }
+    table td:nth-of-type(2):before { content: "Nama Peserta"; }
+    table td:nth-of-type(3):before { content: "Paket"; }
+    table td:nth-of-type(4):before { content: "Kuda"; }
+    table td:nth-of-type(5):before { content: "Status"; }
+    table td:nth-of-type(6):before { content: "Aksi"; }
+}
+/* --- Penyesuaian Style Checkbox (Sesuai Permintaan) --- */
+.form-group input[type="checkbox"] {
+    /* Mengatur ukuran dasar */
+    width: 18px;
+    height: 18px;
+    border: 2px solid #99a98f; /* Warna batas abu-abu kehijauan */
+    border-radius: 4px;
+    appearance: none; /* Menyembunyikan tampilan native browser */
+    cursor: pointer;
+    position: relative;
+    top: 3px; /* Penyesuaian posisi vertikal */
+}
+
+.form-group input[type="checkbox"]:checked {
+    /* Warna latar belakang saat tercentang (Hijau EquiTrack) */
+    background-color: #4CAF50; 
+    border-color: #4CAF50;
+}
+
+.form-group input[type="checkbox"]:checked::after {
+    /* Tanda centang (checkmark) */
+    content: '\f00c'; /* Font Awesome check icon */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: white;
+    font-size: 12px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Mengatur label agar rata dengan checkbox */
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Jarak antara checkbox dan teks */
+}
+
+/* ================================================= */
+/* Mobile-first optimizations                         */
+/* ================================================= */
+img { max-width: 100%; height: auto; display: block; }
+
+@media (max-width: 480px) {
+    .container { padding: 0 14px; }
+    header h1 { font-size: 1.8em; }
+    .hero-content h1 { font-size: 2em; }
+    .hero-section { height: auto; padding: 24px 0; }
+    .card { padding: 18px; }
+    .btn-submit { padding: 12px 18px; font-size: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}
